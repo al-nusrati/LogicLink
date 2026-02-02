@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" stylesheets="@StyleSheet.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logiclink.simulator.ui.Controller">
+    <top>
+        <HBox id="topBar" spacing="12.0" alignment="CENTER_LEFT" BorderPane.alignment="CENTER">
+            <children>
+                <ToggleButton fx:id="btnWire" onAction="#wireToggle">
+                    <graphic><ImageView fitHeight="22.0" fitWidth="22.0"><image><Image url="@assets/wire.png" /></image></ImageView></graphic>
+                    <toggleGroup><ToggleGroup fx:id="Tools" /></toggleGroup>
+                </ToggleButton>
+                <Line endY="25.0" stroke="#aaaaaa" />
+                <Button onAction="#saveCircuit"><graphic><ImageView fitHeight="22.0" fitWidth="22.0"><image><Image url="@assets/save-icon.png" /></image></ImageView></graphic></Button>
+                <Button onAction="#loadCircuit"><graphic><ImageView fitHeight="22.0" fitWidth="22.0"><image><Image url="@assets/file-import.png" /></image></ImageView></graphic></Button>
+                <Line endY="25.0" stroke="#aaaaaa" />
+                <Button fx:id="btnRun" onAction="#toggleSimulation" prefHeight="32.0" prefWidth="45.0">
+                    <graphic><SVGPath fx:id="runIcon" content="M 0 0 L 14 8 L 0 16 Z" fill="#333333" stroke="BLACK" strokeWidth="1" /></graphic>
+                </Button>
+            </children>
+            <padding><Insets bottom="6.0" left="15.0" right="15.0" top="6.0" /></padding>
+        </HBox>
+    </top>
+    <center><Pane fx:id="workspace" BorderPane.alignment="CENTER" /></center>
+    <left>
+        <ScrollPane id="toolPane" prefWidth="160.0" fitToWidth="true" BorderPane.alignment="CENTER">
+            <content>
+                <VBox alignment="TOP_CENTER" spacing="8.0">
+                    <children>
+                        <Label text="LOGIC GATES" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        <ToggleButton contentDisplay="TOP" onAction="#andToggle" text="AND" prefWidth="130.0">
+                            <toggleGroup><ToggleGroup fx:id="GateTyp" /></toggleGroup>
+                            <graphic><ImageView fitHeight="35.0" fitWidth="60.0"><image><Image url="@assets/AND.png" /></image></ImageView></graphic>
+                        </ToggleButton>
+                        <ToggleButton contentDisplay="TOP" onAction="#orToggle" text="OR" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic><ImageView fitHeight="35.0" fitWidth="60.0"><image><Image url="@assets/OR.png" /></image></ImageView></graphic>
+                        </ToggleButton>
+                        <ToggleButton contentDisplay="TOP" onAction="#nandToggle" text="NAND" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic><ImageView fitHeight="35.0" fitWidth="60.0"><image><Image url="@assets/NAND.png" /></image></ImageView></graphic>
+                        </ToggleButton>
+                        <ToggleButton contentDisplay="TOP" onAction="#norToggle" text="NOR" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic><ImageView fitHeight="35.0" fitWidth="60.0"><image><Image url="@assets/NOR.png" /></image></ImageView></graphic>
+                        </ToggleButton>
+                        <ToggleButton contentDisplay="TOP" onAction="#notToggle" text="NOT" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic><SVGPath content="M 0 0 L 30 15 L 0 30 Z M 30 15 A 4 4 0 1 1 38 15 A 4 4 0 1 1 30 15" fill="WHITE" stroke="BLACK" strokeWidth="1.5" /></graphic>
+                        </ToggleButton>
+                        <Separator /><Label text="I/O" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+
+                        <ToggleButton contentDisplay="TOP" onAction="#switchToggle" text="SWITCH" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic>
+                                <SVGPath content="M 0 15 L 15 15 M 35 15 L 50 15 M 15 15 L 35 0"
+                                         fill="TRANSPARENT" stroke="BLACK" strokeWidth="2" scaleX="1.2" scaleY="1.2"/>
+                            </graphic>
+                        </ToggleButton>
+
+                        <ToggleButton contentDisplay="TOP" onAction="#bulbToggle" text="BULB" prefWidth="130.0" toggleGroup="$GateTyp">
+                            <graphic><ImageView fitHeight="35.0" fitWidth="35.0"><image><Image url="@assets/BULB.png" /></image></ImageView></graphic>
+                        </ToggleButton>
+                    </children>
+                    <padding><Insets bottom="10.0" left="5.0" right="5.0" top="10.0" /></padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+</BorderPane>
